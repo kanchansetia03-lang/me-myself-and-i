@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ME, MYSELF & I</title>
+<meta name="description" content="A free, private 3-day self-reflection journey. 10–15 minutes a day.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE tender, everyday, unhurried: a quiet companion, not an app
+   IDEA a hand-bound reflection journal with a little path of three stepping stones
+   PICTURE a soft hillside at dawn with a winding path and three stones, lit as days are completed
+   COLOUR warm cream ground, sage (dominant), dusty peach accent, warm brown ink; night = same at dusk
+   TYPE Fraunces for headings, Nunito Sans for text
+   LAYOUT laptop: title and words left, picture right; phone: title, picture, button, stacked */
+:root{color-scheme:light dark;--bg:light-dark(#f8f1e7,#1d1814);--card:light-dark(#fffaf4,#28201b);--ink:light-dark(#3a2d26,#f2e7da);--soft:light-dark(#76655a,#bfae9e);--sage:light-dark(#a7b79a,#56664d);--sageD:light-dark(#5b7151,#b3c7a5);--peach:light-dark(#e7b39c,#cf8f76);--peachL:light-dark(#f7e0d4,#3b2a22);--line:light-dark(#e7d9c9,#3e332c);--sky:light-dark(#fbe8d8,#2c221d);--hill1:light-dark(#d9e0cc,#2f362a);--hill2:light-dark(#bccaae,#3b4535)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.1;letter-spacing:-.015em;text-wrap:balance;margin:0}
+p{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 26px;border-radius:999px;border:0;background:var(--sageD);color:var(--bg);font:700 16px/1.2 "Nunito Sans",sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.07)}.btn:focus-visible,.lnk:focus-visible,.opt:focus-visible,textarea:focus-visible,input:focus-visible,.chip:focus-visible{outline:3px solid var(--peach);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.lnk{background:none;border:0;color:var(--soft);font:600 15px "Nunito Sans",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px 4px;min-height:44px}
+.view{animation:fade .5s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:18px}
+.brand{font:600 17px Fraunces,Georgia,serif;letter-spacing:.02em;background:none;border:0;color:var(--ink);cursor:pointer;padding:8px 0;min-height:44px}
+.brand span{color:var(--peach)}
+footer{border-top:1px solid var(--line);margin-top:56px;padding-block:28px 40px;color:var(--soft);font-size:14px}
+footer p+p{margin-top:8px}
+</style>
+<header class="wrap top">
+  <button class="brand" data-act="home" aria-label="Go to home">ME, MYSELF <span>&amp;</span> I</button>
+  <button class="lnk" data-act="journey" id="navJourney" hidden>My journey</button>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(12px,3vw,40px) 24px}
+.hero h1{font-size:clamp(36px,5.2vw,56px)}
+.hero .lead{margin-top:18px;font-size:18px;color:var(--soft);max-width:34em}
+.hero .cta{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.hero .cta small{color:var(--soft);font-size:15px}
+.fig{position:relative;border-radius:28px;overflow:hidden;background:var(--sky);aspect-ratio:600/420}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.days3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.dcard b{display:block;color:var(--sageD);font-size:14px;margin-bottom:6px}
+.dcard h3{font-size:23px;margin-bottom:8px}
+.dcard p{color:var(--soft);font-size:16px}
+.tea{margin-top:22px;display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between;background:var(--peachL);border-radius:22px;padding:26px 28px}
+.tea h3{font-size:26px}
+.tea p{color:var(--soft)}
+.why{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(18px,4vw,48px);margin-top:48px;padding-top:40px;border-top:1px solid var(--line)}
+.why h2{font-size:clamp(28px,3.6vw,38px)}
+.why p+p{margin-top:14px}
+.why .sig{font:italic 400 19px Fraunces,Georgia,serif;color:var(--sageD)}
+.feels p{font:400 clamp(19px,2.4vw,22px)/1.4 Fraunces,Georgia,serif;padding:12px 0 12px 18px;border-left:3px solid var(--peach);margin:0 0 10px}
+.feels p.muted{font:16px/1.5 "Nunito Sans",sans-serif;border:0;padding-left:0;margin-top:14px}
+.why .big{font:400 clamp(22px,2.8vw,27px)/1.35 Fraunces,Georgia,serif;margin-bottom:14px}
+.rate{margin:26px auto 0;padding:22px;border-radius:20px;background:var(--peachL);max-width:460px;text-align:center}
+.stars{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.star{width:52px;height:52px;border-radius:50%;border:2px solid var(--peach);background:var(--card);color:var(--ink);font:600 20px Fraunces,Georgia,serif;cursor:pointer}
+.star.on{background:var(--sageD);border-color:var(--sageD);color:var(--bg)}
+.star:focus-visible{outline:3px solid var(--sageD);outline-offset:2px}
+.rlab{display:flex;justify-content:space-between;max-width:300px;margin:8px auto 0;font-size:13px;color:var(--soft)}
+.share{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+@media(max-width:760px){.why{grid-template-columns:minmax(0,1fr)}}
+.quote{text-align:center;font:italic 400 clamp(22px,3vw,30px)/1.3 Fraunces,Georgia,serif;padding:56px 0 8px;text-wrap:balance}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.days3{grid-template-columns:minmax(0,1fr)}.fig{order:0}}
+</style>
+
+<main id="app" class="wrap"></main>
+
+<style>
+.narrow{max-width:640px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,4vw,40px)}
+.kicker{color:var(--sageD);font-weight:700;font-size:14px}
+.title{font-size:clamp(32px,4.6vw,44px);margin:6px 0 14px}
+.muted{color:var(--soft)}
+.q{font:500 clamp(22px,3vw,27px)/1.25 Fraunces,Georgia,serif;margin:6px 0 6px}
+.field{margin-top:22px}
+.field label{display:block;font-weight:700;margin-bottom:8px}
+input[type=text],textarea{width:100%;font:16px/1.5 "Nunito Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+textarea{min-height:110px;resize:vertical}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.opt{text-align:left;min-height:52px;padding:12px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px/1.3 "Nunito Sans",sans-serif;cursor:pointer;display:flex;gap:10px;align-items:center}
+.opt i{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--sage);display:grid;place-items:center;font-style:normal;font-size:12px}
+.opt[aria-pressed=true]{background:var(--peachL);border-color:var(--peach)}
+.opt[aria-pressed=true] i{background:var(--sageD);border-color:var(--sageD);color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+.chip{border:1.5px dashed var(--sage);background:transparent;color:var(--ink);border-radius:999px;padding:9px 14px;font:600 15px "Nunito Sans",sans-serif;cursor:pointer;min-height:44px}
+.chip:hover{background:var(--peachL)}
+.bar{display:flex;gap:6px;margin:16px 0 22px}
+.bar span{flex:1;height:6px;border-radius:9px;background:var(--line)}
+.bar span.on{background:var(--sageD)}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:30px}
+.nav .r{display:flex;gap:6px;align-items:center;margin-left:auto}
+.exp{background:var(--peachL);border-radius:20px;padding:22px;margin-top:16px;font:400 20px/1.45 Fraunces,Georgia,serif}
+.center{text-align:center}
+.ending{font:400 clamp(24px,3.4vw,32px)/1.3 Fraunces,Georgia,serif;margin:12px 0 18px;text-wrap:balance}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+.jgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:start}
+.hopeline{margin-top:10px;background:var(--peachL);border-radius:16px;padding:12px 16px;display:inline-block}
+.jlist{display:grid;gap:12px;margin-top:22px}
+.jday{display:flex;gap:16px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.jday.later{opacity:.62}
+.jday.next{border-color:var(--peach);box-shadow:0 0 0 3px var(--peachL)}
+.jday h3{font-size:20px}
+.jday small{color:var(--soft);font-size:14px;display:block}
+.jday .btn{min-height:44px;padding:10px 18px;font-size:15px}
+.priv{margin-top:20px;font-size:15px;color:var(--soft)}
+.confirm{margin-top:10px;background:var(--peachL);border-radius:16px;padding:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(max-width:760px){.jgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+.map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+.mbox{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.mbox h3{font-size:21px;margin-bottom:10px}
+.mbox.wide{grid-column:1/-1}
+.mbox.peach{background:var(--peachL);border-color:transparent}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:15px}
+.mbox blockquote{margin:0 0 10px;font:italic 400 18px/1.45 Fraunces,Georgia,serif}
+.empty{color:var(--soft);font-size:15px;font-style:italic}
+.ai{margin-top:26px}
+.ai .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;align-items:center}
+.ai details{margin-top:14px}
+.ai summary{cursor:pointer;color:var(--soft);font-weight:600;min-height:44px;display:flex;align-items:center}
+.ai textarea{min-height:200px;font-size:14px}
+.toast{color:var(--sageD);font-weight:700}
+@media(max-width:600px){.map{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<footer class="wrap">
+  <p>This is a self-reflection experience, not therapy or medical advice. If you're going through a difficult time, please reach out to a mental health professional. In India, Tele-MANAS offers free support 24×7 on <b>14416</b>.</p>
+  <p>Your answers stay private on this device. Nothing you write is collected or stored by us. We only count anonymous visits, like how many people reach each day, to improve the experience.</p>
+  <p>Have a thought to share? <a data-act="fb" href="https://forms.gle/2sTxKqhj6Ket2pqE8" target="_blank" rel="noopener" style="color:var(--sageD);font-weight:700">Tell us how it felt</a></p>
+</footer>
+
+<script>
+{
+const FEEDBACK_URL = "https://forms.gle/2sTxKqhj6Ket2pqE8";
+const KEY = "mmi-journey-v1";
+const GC_CODE = "imemyself"; // GoatCounter code, e.g. "mememyself" for mememyself.goatcounter.com
+if (GC_CODE) { const t=document.createElement("script"); t.async=true; t.src="https://gc.zgo.at/count.js"; t.dataset.goatcounter="https://"+GC_CODE+".goatcounter.com/count"; document.head.appendChild(t); }
+function gc(name, tries){ if(!GC_CODE) return; try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path:name, title:name, event:true}); else if ((tries||0)<20) setTimeout(()=>gc(name,(tries||0)+1),500); } catch(e){} }
+const DAYS = [null,
+ {title:"Notice your everyday self", theme:"Observe your everyday patterns",
+  open:"Today, we're not going to change anything. We're simply going to notice. The little things that make up your everyday life can tell you more about yourself than you realise.",
+  steps:[
+   {t:"multi",id:"good",q:"Think about yesterday. Which moments made you feel good, comfortable or energised?",hint:"Choose as many as you like.",opts:["Spending time alone","Spending time with someone I enjoy","Learning or discovering something","Creating or making something","Going outdoors","Finishing something I had been putting off"]},
+   {t:"multi",id:"drain",q:"Which moments felt tiring, uncomfortable or draining?",hint:"Choose as many as you like.",opts:["Feeling rushed or short on time","Too much screen time or scrolling","Doing things only out of obligation","Noise, crowds or constant interruptions","Not getting a moment to myself","A difficult conversation"],note:"Anything you'd like to add? (optional)"},
+   {t:"reflect",id:"notice",q:"Did you notice anything about yourself while answering these questions?",starters:["I noticed that I enjoy...","I feel drained when...","I hadn't realised that...","I'm not sure yet."]},
+   {t:"exp",text:"Tomorrow, notice one small moment when you feel happy, peaceful, irritated or bored. Don't try to change it. Just notice."}],
+  end:"That's enough for today. You don't need to find all the answers. Noticing is already a beginning."},
+ {title:"Discover what you enjoy", theme:"Discover your preferences",
+  open:"Somewhere along the way, many of us stop asking what we actually like. Today is a small invitation to remember.",
+  steps:[
+   {t:"multi",id:"enjoy",q:"Which of these do you genuinely enjoy? Not because you should, but because you do.",hint:"Choose as many as you like.",opts:["Quiet mornings","Music","Cooking or trying new food","Being in nature","Reading or listening to stories","Taking care of how I look and feel","Long conversations with someone close","Learning something new","Making or fixing things with my hands","Playing a sport or moving my body"]},
+   {t:"text",fields:[{id:"miss",q:"Is there something you used to love, but haven't done in a long time?",ph:"e.g. painting, cycling, singing…"},{id:"dislike",q:"Is there something you do often, but don't really enjoy?",ph:"Write as much or as little as you like"}]},
+   {t:"reflect",id:"notice",q:"What did you notice about yourself today?",starters:["I realised I really enjoy...","I miss...","I'd like to make more space for...","I'm not sure yet."]},
+   {t:"exp",text:"Tomorrow, choose one small thing purely because you like it: a song, what you wear, a snack, the way you walk home. Notice how it feels to choose for yourself."}],
+  end:"Your preferences are small clues to who you are. Today, you collected a few of them."},
+ {title:"What matters to you", theme:"Discover your values",
+  open:"Beneath your everyday choices are a few things that quietly matter to you. Today, let's give them names.",
+  steps:[
+   {t:"multi",id:"values",q:"Which of these feel truly important to you right now?",hint:"Choose the ones that feel truest, even if it's just two or three.",opts:["Family","Friendship","Peace of mind","Freedom","Learning and growth","Health","Creativity","Kindness","Honesty","Adventure","Security","Faith or spirituality","Fun and lightness","Being useful to others"]},
+   {t:"text",fields:[{id:"self",q:"Think of a recent moment when you felt truly like yourself. What were you doing?",ph:"It can be something very small"},{id:"neglect",q:"Is there something that matters to you, but gets very little of your time?",ph:"Write as much or as little as you like"}]},
+   {t:"reflect",id:"notice",q:"Looking back over these three days, what stands out?",starters:["What matters most to me is...","I want to give more time to...","I'd like to let go of...","I'm not sure yet."]},
+   {t:"commit",id:"commit",q:"One small, kind commitment",text:"Choose one small thing you'll do this week, just for you.",chips:["Take a 15-minute walk on my own","Call someone I've been missing","Restart something I used to love","Say no to one thing that drains me","Have my morning tea without my phone"]}],
+  end:"You've spent three days with yourself. That's a gift not many people give themselves. Your Discovery Map is ready."}];
+
+const blank = () => ({t:{},rating:0,on:false,name:"",hope:"",ans:{1:{},2:{},3:{}},step:{1:0,2:0,3:0},done:{}});
+let S = blank();
+try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(blank(), JSON.parse(r)); } catch (e) {}
+function track(name){ if(!S.t) S.t={}; if(S.t[name]) return; S.t[name]=1; save(); gc(name); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const today = () => { const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const V = {view: S.on ? "journey" : "home", day: 1, confirm: false, copied: false};
+const app = document.getElementById("app");
+
+function status(d){ if (S.done[d]) return "done"; for (let i=1;i<d;i++) if (!S.done[i]) return "later"; return "next"; }
+const allDone = () => S.done[1] && S.done[2] && S.done[3];
+
+function pathSVG(){
+  const st=[1,2,3].map(d=>S.on?status(d):(d===1?"next":"later"));
+  const pts=[[150,330],[310,282],[468,238]];
+  const stone=(p,s,i)=>{
+    const fill=s==="done"?"var(--sageD)":s==="next"?"var(--peach)":"var(--card)";
+    const ring=s==="next"?`<circle cx="${p[0]}" cy="${p[1]}" r="36" fill="none" stroke="var(--peach)" stroke-width="2" opacity=".55"/>`:"";
+    const mark=s==="done"?`<path d="M${p[0]-10} ${p[1]} l7 7 l13 -15" fill="none" stroke="var(--bg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`:`<text x="${p[0]}" y="${p[1]+7}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="21" fill="${s==="next"?"#3a2d26":"var(--soft)"}">${i+1}</text>`;
+    return `${ring}<ellipse cx="${p[0]+3}" cy="${p[1]+18}" rx="30" ry="8" fill="var(--hill2)" opacity=".8"/><circle cx="${p[0]}" cy="${p[1]}" r="26" fill="${fill}" stroke="var(--line)" stroke-width="1.5"/>${mark}`;
+  };
+  const sunO = allDone() ? 1 : .55 + .15*Object.keys(S.done).length;
+  return `<svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A path of three stepping stones across soft hills">
+  <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky)"/><stop offset="1" stop-color="var(--peachL)"/></linearGradient></defs>
+  <rect width="600" height="420" fill="url(#sk)"/>
+  <circle cx="470" cy="110" r="70" fill="var(--peach)" opacity="${sunO*.35}"/><circle cx="470" cy="110" r="44" fill="var(--peach)" opacity="${sunO}"/>
+  <path d="M0 250 C120 190 230 215 330 200 S520 150 600 175 V420 H0Z" fill="var(--hill1)"/>
+  <path d="M0 300 C140 250 280 280 400 255 S560 225 600 240 V420 H0Z" fill="var(--hill2)" opacity=".75"/>
+  <path d="M0 360 C160 320 330 345 600 300 V420 H0Z" fill="var(--sage)" opacity=".85"/>
+  <path d="M40 420 C110 380 120 350 150 330 S260 300 310 282 S420 255 468 238 S560 205 600 196" fill="none" stroke="var(--card)" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 22" opacity=".9"/>
+  ${[0,1,2].map(i=>`<g fill="var(--sageD)" opacity=".55"><path d="M${70+i*190} ${395-i*8} q6 -26 12 0 q6 -18 10 2z"/></g>`).join("")}
+  ${pts.map((p,i)=>stone(p,st[i],i)).join("")}
+  </svg>`;
+}
+
+const views = {
+home(){
+  const cont = S.on;
+  return `<section class="hero">
+    <div><h1>When was the last time you spent time with yourself?</h1>
+    <p class="lead">Not with your phone, your to-do list or someone else's needs. Just you.</p>
+    <div class="cta">${cont?`<button class="btn" data-act="journey">Continue my journey</button>`:`<button class="btn ghost" data-act="scroll">Read on</button>`}<small>A short read, then a gentle 3-day journey.</small></div></div>
+    <div class="fig">${pathSVG()}</div></section>
+
+  <section class="why" id="why"><h2>A day that belongs to everyone</h2><div class="feels">
+    ${["Getting the kids ready, packing lunches, checking homework.","Groceries, bills, repairs, the cooking, the cleaning, the planning.","Remembering everyone's appointments, plans and little needs.","Keeping the whole house running, often before you've even had your tea."].map(t=>`<p>${t}</p>`).join("")}
+    <p class="muted">We do it with love. It's shared, it's ours, and much of it comforts us too.</p></div></section>
+
+  <section class="why"><h2>And somewhere along the way, we forget ourselves</h2><div>
+    <p class="big">What do I need? What do I actually like? When did I last make time just for me?</p>
+    <p class="muted">These questions slip quietly to the back, behind everything and everyone else. Not because we don't matter, but because there's always something more urgent.</p></div></section>
+
+  <section class="why"><h2>Why I made this</h2><div>
+    <p>I realised this recently. Most of my day was going into taking care of things: for the people I love, and for myself too. Shared responsibilities that I had simply taken on.</p>
+    <p>Somewhere in all of that, I had stopped asking what I need, what I enjoy, and when I last spent time with myself.</p>
+    <p>So I made this. Not a retreat, not a course, just a few quiet minutes a day to get to know yourself again, in the middle of ordinary life.</p>
+    <p class="sig">The person who made this</p></div></section>
+
+  <section class="why" style="display:block"><h2>A small journey back to yourself</h2>
+    <p class="muted" style="margin-top:10px;max-width:42em">Three short days to notice what lifts you, rediscover what you enjoy, and remember what matters to you, so you can start making a little more time for it. No right answers, no sign-up, and nothing you write leaves your device.</p>
+    <div class="days3" style="margin-top:24px">${[1,2,3].map(d=>`<div class="dcard"><b>Day ${d}</b><h3>${DAYS[d].title}</h3><p>${["What gives you energy, and what drains it.","What you love, what you miss, and what you want more of.","Your values, and a gentle map of what you discovered."][d-1]}</p></div>`).join("")}</div>
+    <div class="tea"><div><h3>10–15 minutes a day</h3><p>A cup of tea, a quiet corner, and a few honest questions. Skip anything that doesn't feel right.</p></div><button class="btn" data-act="${cont?"journey":"begin"}">${cont?"Continue my journey":"Begin my journey"}</button></div>
+  </section>
+  <p class="quote">There are no right or wrong answers here. Only yours.</p>`;
+},
+onboard(){
+  return `<div class="narrow"><div class="card">
+   <p class="kicker">Before we begin</p><h1 class="title">This time is yours.</h1>
+   <p class="muted">Both questions are optional. Your answers stay on this device.</p>
+   <div class="field"><label for="fName">What would you like to be called?</label><input type="text" id="fName" maxlength="40" value="${esc(S.name)}" autocomplete="given-name"></div>
+   <div class="field"><label for="fHope">In a few words, what are you hoping for from these three days?</label><input type="text" id="fHope" maxlength="120" value="${esc(S.hope)}" placeholder="some clarity, time for myself, just curious…"></div>
+   <div class="nav"><button class="lnk" data-act="onb-skip">Skip for now</button><button class="btn" data-act="onb-go">Begin Day 1</button></div>
+  </div></div>`;
+},
+journey(){
+  const greet = S.name ? `Welcome back, ${esc(S.name)}.` : "Welcome back.";
+  const list = [1,2,3].map(d=>{
+    const s=status(d), inprog=!S.done[d]&&S.step[d]>0;
+    const lbl = s==="done"?`<small>Completed ✓</small>`:s==="next"?`<small>${d>1&&S.done[d-1]===today()?"Suggested for tomorrow":(inprog?"In progress":"Ready for you")}</small>`:`<small>Coming up</small>`;
+    const btn = s==="done"?`<button class="btn ghost" data-act="open" data-d="${d}">Look back</button>`:s==="next"?`<button class="btn" data-act="open" data-d="${d}">${inprog?"Continue":"Begin"}</button>`:"";
+    return `<div class="jday ${s}"><div><small>Day ${d}</small><h3>${DAYS[d].title}</h3>${lbl}</div>${btn}</div>`;
+  }).join("");
+  return `<section class="jgrid" style="padding-top:8px">
+   <div><p class="kicker">My journey</p><h1 class="title">${greet}</h1>
+    ${S.hope?`<p class="hopeline">Your hope: <i>${esc(S.hope)}</i></p>`:""}
+    <div class="jlist">${list}</div>
+    ${allDone()?`<p style="margin-top:20px"><button class="btn" data-act="map">See my Discovery Map</button></p>`:""}
+    <p class="priv">Your answers stay private on this device. We don't collect or store them.</p>
+    ${V.confirm?`<div class="confirm"><span>Are you sure? This will erase your answers on this device.</span><button class="btn" data-act="reset-yes">Yes, start over</button><button class="lnk" data-act="reset-no">Cancel</button></div>`:`<button class="lnk" data-act="reset-ask">Start over</button>`}
+   </div>
+   <div class="fig">${pathSVG()}</div></section>`;
+},
+gate(){
+  return `<div class="narrow"><div class="card center">
+   <p class="kicker">Day ${V.day} · ${DAYS[V.day].title}</p>
+   <p class="ending">We suggest coming back tomorrow, so you have time to try today's small experiment.</p>
+   <p class="muted">There's no rush. Day ${V.day} will be here whenever you're ready.</p>
+   <div class="nav" style="justify-content:center;flex-direction:column"><button class="btn" data-act="journey">I'll come back tomorrow</button><button class="lnk" data-act="gate-go">Continue anyway</button></div>
+  </div></div>`;
+},
+day(){
+  const d=V.day, D=DAYS[d], i=S.step[d], st=D.steps[i], a=S.ans[d], n=D.steps.length;
+  let body="";
+  if (st.t==="multi"){
+    const sel=a[st.id]||[], all=st.opts.concat("Something else");
+    body=`<p class="q">${st.q}</p><p class="muted">${st.hint}</p><div class="opts">${all.map((o,k)=>`<button class="opt" data-act="tog" data-i="${k}" aria-pressed="${sel.includes(o)}"><i>${sel.includes(o)?"✓":""}</i>${o}</button>`).join("")}</div>
+    ${sel.includes("Something else")?`<div class="field"><label for="f_${st.id}_other">Something else:</label><input type="text" id="f_${st.id}_other" data-f="${st.id}_other" value="${esc(a[st.id+"_other"])}"></div>`:""}
+    ${st.note?`<div class="field"><label for="f_${st.id}_note">${st.note}</label><textarea id="f_${st.id}_note" data-f="${st.id}_note">${esc(a[st.id+"_note"])}</textarea></div>`:""}`;
+  } else if (st.t==="text"){
+    body=st.fields.map(f=>`<div class="field"><label class="q" style="font-weight:500" for="f_${f.id}">${f.q}</label><textarea id="f_${f.id}" data-f="${f.id}" placeholder="${f.ph}">${esc(a[f.id])}</textarea></div>`).join("");
+  } else if (st.t==="reflect"){
+    body=`<label class="q" for="f_${st.id}">${st.q}</label><p class="muted">Tap a sentence starter to begin, or write freely.</p><div class="chips">${st.starters.map((s,k)=>`<button class="chip" data-act="starter" data-i="${k}">${s}</button>`).join("")}</div><textarea id="f_${st.id}" data-f="${st.id}">${esc(a[st.id])}</textarea>`;
+  } else if (st.t==="exp"){
+    body=`<p class="q">Tomorrow's small experiment</p><div class="exp">${st.text}</div><p class="muted" style="margin-top:14px">Nothing to write here. Just carry it with you.</p>`;
+  } else {
+    body=`<p class="q">${st.q}</p><p class="muted">${st.text}</p><div class="chips">${st.chips.map((s,k)=>`<button class="chip" data-act="chip" data-i="${k}">${s}</button>`).join("")}</div><label class="muted" for="f_${st.id}" style="display:block;margin-bottom:6px">My commitment:</label><textarea id="f_${st.id}" data-f="${st.id}" style="min-height:80px">${esc(a[st.id])}</textarea>`;
+  }
+  return `<div class="narrow"><div class="card">
+   ${i===0?`<p class="kicker">Day ${d} of 3 · ${D.theme}</p><h1 class="title">${D.title}</h1><p class="muted">${D.open}</p><p class="muted" style="margin-top:8px;font-size:15px">Skip anything that doesn't feel right.</p>`:`<p class="kicker">Day ${d} of 3 · ${D.title}</p>`}
+   <div class="bar" aria-label="Step ${i+1} of ${n}">${D.steps.map((_,k)=>`<span class="${k<=i?"on":""}"></span>`).join("")}</div>
+   <p class="muted" style="font-size:14px;font-weight:700">Step ${i+1} of ${n} · Optional</p>
+   ${body}
+   <div class="nav">${i>0?`<button class="lnk" data-act="back">← Back</button>`:`<button class="lnk" data-act="journey">← My journey</button>`}
+    <div class="r">${i<n-1?`<button class="lnk" data-act="next">Skip</button><button class="btn" data-act="next">Next</button>`:`<button class="btn" data-act="complete">Complete Day ${d}</button>`}</div></div>
+  </div></div>`;
+},
+rating(){
+  const labels=["Not for me","Okay","Nice","Good","Really meaningful"];
+  return `<div class="rate"><p class="q" style="margin:0">How was this experience for you?</p><p class="muted" style="font-size:15px">One tap. It helps more than you know.</p>
+   <div class="stars" role="group" aria-label="Rate your experience from 1 to 5">${[1,2,3,4,5].map(r=>`<button class="star${S.rating>=r?" on":""}" data-act="rate" data-r="${r}" aria-label="${r} of 5: ${labels[r-1]}">${r}</button>`).join("")}</div>
+   <div class="rlab"><span>Not for me</span><span>Really meaningful</span></div>
+   ${S.rating?`<p class="toast" style="margin-top:12px">Thank you! You chose ${S.rating}: ${labels[S.rating-1]}.</p><p class="muted" style="margin-top:4px">Would you tell us a little more? Two minutes, all optional.</p><p style="margin-top:12px"><a class="btn" data-act="fb" href="${esc(FEEDBACK_URL)}" target="_blank" rel="noopener">Share a few thoughts</a></p>`:""}
+  </div>`;
+},
+daydone(){
+  const d=V.day;
+  return `<div class="narrow"><div class="card center">
+   <p class="kicker">Day ${d} complete</p>
+   <p class="ending">${DAYS[d].end}</p>
+   ${d<3?`<p class="muted">Day ${d+1}, <i>${DAYS[d+1].title}</i>, is suggested for tomorrow.</p>`:views.rating()}
+   <p class="muted" style="margin-top:22px;font-size:15px">Enjoying this? Share it with someone.</p><div style="display:flex;justify-content:center">${shareHTML()}</div>
+   <div class="nav" style="justify-content:center">${d<3?`<button class="btn" data-act="journey">Back to my journey</button>`:`<button class="btn" data-act="map">See my Discovery Map</button>`}</div>
+  </div></div>`;
+},
+map(){
+  const a1=S.ans[1],a2=S.ans[2],a3=S.ans[3];
+  const sel=(a,id)=>(a[id]||[]).map(o=>o==="Something else"?(a[id+"_other"]||"").trim():o).filter(Boolean);
+  const tags=arr=>arr.length?`<div class="tags">${arr.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:`<p class="empty">You skipped this, and that's okay.</p>`;
+  const txt=v=>v&&v.trim()?`<blockquote>${esc(v.trim())}</blockquote>`:"";
+  const energy=[...sel(a1,"good"),...sel(a2,"enjoy")], drain=sel(a1,"drain"), vals=sel(a3,"values");
+  const refl=[a1.notice,a2.notice,a3.notice].map(txt).join("");
+    return `<section style="padding-top:8px">
+   <div class="jgrid"><div><p class="kicker">Your Personal Discovery Map</p><h1 class="title">${S.name?esc(S.name)+", here's":"Here's"} what you noticed.</h1>
+    ${S.hope?`<p class="hopeline">You began hoping for: <i>${esc(S.hope)}</i></p>`:""}
+    <p class="muted" style="margin-top:14px">These are your own words, gathered from three days. Nothing here is a verdict, just a reflection of what you noticed.</p></div>
+    <div class="fig">${pathSVG()}</div></div>
+   <div class="map">
+    <div class="mbox"><h3>What gives you energy</h3>${tags(energy)}</div>
+    <div class="mbox"><h3>What drains you</h3>${tags(drain)}${txt(a1.drain_note)}</div>
+    <div class="mbox"><h3>What matters to you</h3>${tags(vals)}</div>
+    <div class="mbox"><h3>What you miss</h3>${txt(a2.miss)||`<p class="empty">Nothing written, and that's okay.</p>`}${a2.dislike?`<p class="muted" style="font-size:15px">And something you'd like less of: ${esc(a2.dislike)}</p>`:""}</div>
+    <div class="mbox"><h3>When you feel most like yourself</h3>${txt(a3.self)||`<p class="empty">Nothing written, and that's okay.</p>`}</div>
+    <div class="mbox"><h3>Something that deserves more of your time</h3>${txt(a3.neglect)||`<p class="empty">Nothing written, and that's okay.</p>`}</div>
+    ${refl?`<div class="mbox wide"><h3>In your own words</h3>${refl}</div>`:""}
+    <div class="mbox wide peach"><h3>Your small commitment this week</h3>${txt(a3.commit)||`<p class="empty">You can always come back and choose one.</p>`}</div>
+   </div>
+   <div class="card ai"><h2 style="font-size:28px">Would you like a gentle reflection?</h2>
+    <p class="muted" style="margin-top:8px">You can ask an AI assistant like ChatGPT to reflect your answers back to you. Your answers are only copied for you. Nothing is sent from this website.</p>
+    <div class="row"><button class="btn" data-act="copy">Copy my answers</button><a class="btn ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT</a>${V.copied?`<span class="toast">Copied! Now paste it into ChatGPT.</span>`:""}</div>
+    <details><summary>Or copy the text yourself</summary><textarea readonly id="aiText">${esc(aiPrompt())}</textarea></details>
+   </div>
+   <div class="card" style="margin-top:20px"><h2 style="font-size:26px;margin-bottom:8px">Thank you for spending this time with yourself.</h2>${views.rating()}
+    <p class="muted" style="margin-top:16px">Know someone who might enjoy a little time with themselves?</p>${shareHTML()}
+    <div class="nav"><button class="lnk" data-act="journey">← Back to my journey</button></div></div>
+  </section>`;
+}};
+
+function shareHTML(){
+  return `<div class="share"><a class="btn ghost" data-act="wa" href="${esc(waLink())}" target="_blank" rel="noopener">Share on WhatsApp</a><button class="lnk" data-act="copylink">${V.linkCopied?"Link copied!":"Copy link"}</button></div>`;
+}
+function siteURL(){ try { return location.origin.startsWith("http") ? location.origin + location.pathname.replace(/index\.html$/,"") : ""; } catch(e){ return ""; } }
+function waLink(){
+  const msg = "I tried something small and lovely: ME, MYSELF & I, a free 3-day self-reflection, about 10–15 minutes a day. It's private, nothing you write is saved anywhere. I thought you might enjoy it 🌿 " + siteURL();
+  return "https://wa.me/?text=" + encodeURIComponent(msg);
+}
+function aiPrompt(){
+  const a1=S.ans[1],a2=S.ans[2],a3=S.ans[3];
+  const sel=(a,id)=>(a[id]||[]).map(o=>o==="Something else"?(a[id+"_other"]||"").trim():o).filter(Boolean).join(", ");
+  const L=[["What I was hoping for",S.hope],["Moments that gave me energy",sel(a1,"good")],["Moments that drained me",[sel(a1,"drain"),a1.drain_note].filter(Boolean).join(". ")],["What I noticed on Day 1",a1.notice],["Things I genuinely enjoy",sel(a2,"enjoy")],["Something I used to love but haven't done in a while",a2.miss],["Something I do often but don't enjoy",a2.dislike],["What I noticed on Day 2",a2.notice],["What feels important to me",sel(a3,"values")],["A moment I felt truly like myself",a3.self],["Something that matters but gets little time",a3.neglect],["What stood out over three days",a3.notice],["My small commitment this week",a3.commit]].filter(x=>x[1]&&String(x[1]).trim()).map(x=>`${x[0]}: ${String(x[1]).trim()}`).join("\n");
+  return `I've just finished a gentle 3-day self-reflection called ME, MYSELF & I. Here are my answers:\n\n${L||"(I skipped most questions.)"}\n\nPlease reflect these back to me in a warm, gentle way, in under 250 words:\n- What patterns you notice in what gives me energy, what drains me, and what matters to me\n- One thing I might want a little more of\n- One gentle question for me to think about this week\nDon't diagnose me, don't tell me what's wrong with me, and don't use psychological labels. Speak simply, like a kind friend.`;
+}
+
+function render(anim){
+  app.innerHTML = `<div class="${anim?"view":""}">${views[V.view]()}</div>`;
+  document.getElementById("navJourney").hidden = !S.on || V.view==="journey";
+}
+function go(v){ V.view=v; V.copied=false; render(true); window.scrollTo(0,0); }
+function openDay(d){
+  V.day=d;
+  if (!S.done[d] && d>1 && S.done[d-1]===today() && S.step[d]===0) return go("gate");
+  if (S.done[d]) S.step[d]=0;
+  track("day"+d+"-start");
+  go("day");
+}
+
+document.addEventListener("input", e=>{
+  const f=e.target.dataset && e.target.dataset.f; if(!f) return;
+  S.ans[V.day][f]=e.target.value; save();
+});
+document.addEventListener("click", async e=>{
+  const b=e.target.closest("[data-act]"); if(!b) return;
+  const act=b.dataset.act, d=V.day;
+  if (act==="home") go("home");
+  else if (act==="journey") { V.confirm=false; go(S.on?"journey":"home"); }
+  else if (act==="scroll"){ const w=document.getElementById("why"); if(w) w.scrollIntoView({behavior:"smooth"}); }
+  else if (act==="begin") go(S.on?"journey":"onboard");
+  else if (act==="onb-go"||act==="onb-skip"){
+    if (act==="onb-go"){ S.name=document.getElementById("fName").value.trim(); S.hope=document.getElementById("fHope").value.trim(); }
+    S.on=true; save(); V.day=1; track("journey-started"); track("day1-start"); go("day");
+  }
+  else if (act==="open") openDay(+b.dataset.d);
+  else if (act==="gate-go"){ track("day"+V.day+"-start"); go("day"); }
+  else if (act==="tog"){
+    const st=DAYS[d].steps[S.step[d]], o=st.opts.concat("Something else")[+b.dataset.i];
+    const arr=S.ans[d][st.id]=S.ans[d][st.id]||[];
+    const k=arr.indexOf(o); k>=0?arr.splice(k,1):arr.push(o); save(); render();
+  }
+  else if (act==="starter"||act==="chip"){
+    const st=DAYS[d].steps[S.step[d]], s=(st.starters||st.chips)[+b.dataset.i], ta=document.getElementById("f_"+st.id);
+    if (act==="chip") ta.value=s; else ta.value = ta.value.trim() ? ta.value.replace(/\s*$/,"")+"\n"+s : s;
+    S.ans[d][st.id]=ta.value; save(); ta.focus(); ta.selectionStart=ta.selectionEnd=ta.value.length;
+  }
+  else if (act==="next"){ S.step[d]=Math.min(S.step[d]+1,DAYS[d].steps.length-1); save(); go("day"); }
+  else if (act==="back"){ S.step[d]=Math.max(S.step[d]-1,0); save(); go("day"); }
+  else if (act==="complete"){ if(!S.done[d]) S.done[d]=today(); S.step[d]=0; save(); track("day"+d+"-done"); go("daydone"); }
+  else if (act==="map"){ track("map-viewed"); go("map"); }
+  else if (act==="rate"){ const r=+b.dataset.r; if(!S.rating){ gc("rating-"+r); } S.rating=r; save(); render(); }
+  else if (act==="fb") track("feedback-opened");
+  else if (act==="wa") track("shared-whatsapp");
+  else if (act==="copy"){
+    const t=aiPrompt();
+    track("ai-reflection-copied");
+    try { await navigator.clipboard.writeText(t); V.copied=true; render(); }
+    catch(err){ const det=document.querySelector(".ai details"); if(det){det.open=true; const ta=document.getElementById("aiText"); ta.focus(); ta.select();} }
+  }
+  else if (act==="copylink"){
+    try { await navigator.clipboard.writeText(siteURL()||location.href); V.linkCopied=true; render(); setTimeout(()=>{V.linkCopied=false; render();},2500); } catch(err){}
+  }
+  else if (act==="reset-ask"){ V.confirm=true; render(); }
+  else if (act==="reset-no"){ V.confirm=false; render(); }
+  else if (act==="reset-yes"){ S=blank(); try{localStorage.removeItem(KEY)}catch(err){} V.confirm=false; go("home"); }
+});
+
+render(true);
+}
+</script>
+</body>
+</html>
